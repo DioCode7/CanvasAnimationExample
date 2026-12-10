@@ -1,5 +1,5 @@
 //Imports
-import {Umbra, UmbraCore, UmbraScenes,UmbraApplyStyles,UmbraNexus,UmbraNetworkControl,UmbraPresetsControl,UmbraTranslationsNexus} from "../Umbra/Umbra.js"
+import {Umbra, UmbraCore, UmbraScenes,UmbraApplyStyles,UmbraNexus,UmbraNetworkControl,UmbraPresetsControl,UmbraTranslationsNexus,UmbraAnimations} from "../Umbra/Umbra.js"
 
 //Vars
 
@@ -23,11 +23,19 @@ UmbraPresetsControl.Create("Header",{
         Type:"div",
         UmbraClass:"TitleClass",
         Style:{
-            marginLeft:"30px",
+            width:'100%',
+            textAlign:'center',
             marginTop:"30px",
-
+            marginLeft:'0px',
         },
         Text:UmbraTranslationsNexus.Get("HeaderTitleTranslation"),
+        Listener:{
+            UmbraViewportLogic:{
+                Action:"HeaderTitleFn",
+            Params:['SlideForRightAnimation','HeaderTitle',],
+            
+            }
+        }
     }
     }
     

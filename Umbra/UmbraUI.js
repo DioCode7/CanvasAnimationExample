@@ -2107,7 +2107,7 @@ function UmbraActiveAnimation(Id,Element,Window='Main'){
     UmbraCoreBrute.UmbraDOM.AnimationsNexus[Id].State = 'Active';
     
         let NewAnimationObj = structuredClone(UmbraCoreBrute.UmbraDOM.AnimationsNexus[Id]);
-        NewAnimationObj = UmbraAnimationsSpeedCalc(NewAnimationObj,Element);
+        NewAnimationObj = UmbraAnimationsSpeedCalc(NewAnimationObj,Element,Window);
         
         let DeclaredTime = NewAnimationObj.Time;
         let DeclaredFrameRate = NewAnimationObj.FrameRate;

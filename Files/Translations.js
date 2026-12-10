@@ -9,8 +9,8 @@ import {Umbra, UmbraCore, UmbraScenes,
 //Functions
 
 UmbraTranslationsNexus.Add("HeaderTitleTranslation",{
-   "Pt-Br":"Gerador de tabuada Interativo",
-   "En":"Interactive Multiplication Table Generator",
+   "Pt-Br":"Canvas Animado",
+   "En":"Animated Canvas",
 },
 );
 

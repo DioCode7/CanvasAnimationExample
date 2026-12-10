@@ -55,6 +55,7 @@ const UmbraViewportObserver = new IntersectionObserver((entries,UmbraViewportObs
 function UmbraViewportExecuter(Id){
     let ListenerObj = UmbraCoreBrute.UmbraLogic.UmbraListeners[Id];
     if(ListenerObj.UmbraViewportLogic.Action){
+        
         if(Array.isArray(ListenerObj.UmbraViewportLogic.Action)){
             for(let i = 0;i<ListenerObj.UmbraViewportLogic.Action.length;i++){
           if(ListenerObj.UmbraViewportLogic.Params[i]){
@@ -64,11 +65,19 @@ function UmbraViewportExecuter(Id){
           }
         }
         }else{
+            if(typeof ListenerObj.UmbraViewportLogic.Action == "string"){
+ if(ListenerObj.UmbraViewportLogic.Params){
+             UmbraGlobalFunctionsCore.Get(ListenerObj.UmbraViewportLogic.Action)(...ListenerObj.UmbraViewportLogic.Params);
+            }else{
+               UmbraGlobalFunctionsCore.Get(ListenerObj.UmbraViewportLogic.Action)();
+            }
+            }else{
             if(ListenerObj.UmbraViewportLogic.Params){
              ListenerObj.UmbraViewportLogic.Action(...ListenerObj.UmbraViewportLogic.Params);
             }else{
                 ListenerObj.UmbraViewportLogic.Action();
             }
+        }
         }
     }
 }
