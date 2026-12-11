@@ -522,7 +522,7 @@ else if (Part.Context == "Triangle") {
 
 
     }
-    requestAnimationFrame(Render);
+   // requestAnimationFrame(Render);
     };
     Render();
 
@@ -547,6 +547,7 @@ window.onload = ()=>{
 const Canvas = document.getElementById('MainCanvas');
 Canvas.width = 900;
     Canvas.height = 500;
+    CreateCanvasElements(World);
 
     for(let i = 0;i<Object.keys(Obj).length;i++){
         
@@ -590,10 +591,11 @@ Canvas.width = 900;
     }
     }
     }
+
         requestAnimationFrame(()=>ClearAndAnimate(World));
     };
     ClearAndAnimate(World);
-CreateCanvasElements(World);
+
 
 };
 
